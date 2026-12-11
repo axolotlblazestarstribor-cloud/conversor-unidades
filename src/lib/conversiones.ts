@@ -35,7 +35,7 @@ const LONGITUD: UnidadLineal[] = [
   { id: "in", nombre: "Pulgada", simbolo: "in", factor: 0.0254 },
   { id: "ft", nombre: "Pie", simbolo: "ft", factor: 0.3048 },
   { id: "yd", nombre: "Yarda", simbolo: "yd", factor: 0.9144 },
-  { id: "mi", nombre: "Milla", simbolo: "mi", factor: 1609.34 },
+  { id: "mi", nombre: "Milla", simbolo: "mi", factor: 1609.344 },
 ];
 
 const PESO: UnidadLineal[] = [
