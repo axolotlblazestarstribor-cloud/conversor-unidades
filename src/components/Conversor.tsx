@@ -5,6 +5,7 @@ import {
   CATEGORIAS,
   convertir,
   formatear,
+  parsearNumero,
   type IdCategoria,
 } from "@/lib/conversiones";
 import styles from "./Conversor.module.css";
@@ -31,9 +32,8 @@ export default function Conversor() {
 
   let resultado = "";
   let error = "";
-  const texto = entrada.trim().replace(",", ".");
-  if (texto !== "") {
-    const valor = Number(texto);
+    if (entrada.trim() !== "") {
+    const valor = parsearNumero(entrada);
     if (Number.isNaN(valor)) {
       error = "Introduce un número válido";
     } else {

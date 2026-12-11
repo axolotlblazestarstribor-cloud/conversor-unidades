@@ -133,3 +133,18 @@ export function convertir(
 export function formatear(valor: number): string {
   return new Intl.NumberFormat("es-ES", { maximumFractionDigits: 6 }).format(valor);
 }
+
+/**
+ * Parses user input. If it contains a comma it is read as Spanish format:
+ * dots are thousands separators and the comma is the decimal separator.
+ */
+export function parsearNumero(texto: string): number {
+  const limpio = texto.trim();
+  if (limpio === "") {
+    return Number.NaN;
+  }
+  const normalizado = limpio.includes(",")
+    ? limpio.replaceAll(".", "").replace(",", ".")
+    : limpio;
+  return Number(normalizado);
+}
