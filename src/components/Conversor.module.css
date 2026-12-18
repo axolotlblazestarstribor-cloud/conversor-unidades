@@ -1,0 +1,138 @@
+.tarjeta {
+  width: 100%;
+  max-width: 560px;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.pestanas {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  background: var(--fondo);
+  border-radius: 10px;
+  padding: 4px;
+}
+
+.pestanas button {
+  border: 0;
+  background: transparent;
+  color: var(--texto-suave);
+  padding: 8px 4px;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.pestanas button.activa {
+  background: var(--superficie);
+  color: var(--texto);
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.12);
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+
+.campo span {
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+
+.campo input,
+.campo select {
+  font: inherit;
+  padding: 10px 12px;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  background: var(--fondo);
+  color: var(--texto);
+  width: 100%;
+}
+
+.campo input {
+  font-size: 1.25rem;
+}
+
+.campo input[aria-invalid="true"] {
+  border-color: var(--error);
+}
+
+.unidades {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.intercambiar {
+  font-size: 1.2rem;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  background: var(--fondo);
+  color: var(--acento);
+  cursor: pointer;
+}
+
+.intercambiar:hover {
+  border-color: var(--acento);
+}
+
+.resultado {
+  display: block;
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 600;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--acento-fondo);
+  color: var(--acento);
+  word-break: break-all;
+}
+
+.resultado small {
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.error {
+  font-size: 1rem;
+  color: var(--error);
+}
+
+.vacio {
+  color: var(--texto-suave);
+}
+
+@media (max-width: 480px) {
+  .tarjeta {
+    padding: 16px;
+  }
+
+  .pestanas {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .unidades {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .intercambiar {
+    align-self: center;
+    transform: rotate(90deg);
+  }
+}
